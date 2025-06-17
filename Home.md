@@ -72,3 +72,75 @@ int main()
     
     
 }
+
+//Reverse linked list
+
+#include<stdio.h>
+#include<stdlib.h>
+void list_creation();
+void list_reverse();
+void display();
+struct linked_list 
+{
+    int data;
+    struct linked_list *link;
+};
+struct linked_list *head;
+
+int main()
+{
+    list_creation();
+    //display();
+    list_reverse();
+    display();
+}
+void list_creation()
+{
+    struct linked_list *newnode=NULL;
+    struct linked_list *temp=NULL;
+    printf("enter no of node\n");
+    int choice;
+    scanf("%d",&choice);
+    for(int i=0;i<choice;i++)
+    {
+        newnode=(struct linked_list *)malloc(sizeof(struct linked_list));
+        int value;
+        scanf("%d",&value);
+        newnode->data=value;
+        newnode->link=NULL;
+    
+    if(head==NULL)
+    {
+        head=temp=newnode;
+    }
+    else
+    {
+        temp->link=newnode;
+        temp=newnode;
+    }
+    }
+}
+
+void list_reverse()
+{
+    struct linked_list *temp,*prev=NULL;
+    
+    while(head)
+    {
+        temp=head->link;
+        head->link=prev;
+        prev=head;
+        head=temp;
+    }
+    head=prev;
+}
+
+void display()
+{
+    struct linked_list *temp=head;
+    while(temp)
+    {
+        printf("%d",temp->data);
+        temp=temp->link;
+    }
+}
