@@ -24,3 +24,51 @@ int main() {
     printf("No majority element found.\n");
     return 0;
 }
+
+
+2)write a program to insert and delete elements from an arry?
+
+#include<stdio.h>
+int main()
+{
+    
+    int n,pos,i,value;
+   
+    printf("the elements count to store\n");
+    scanf("%d",&n);
+     int arr[n];
+    printf("enter the elements into array\n");
+    for(int i=0;i<n;i++)
+    {
+        scanf("%d",&arr[i]);
+    }
+    printf("enter pos to insert\n");
+    scanf("%d",&pos);
+    printf("enter value\n");
+    scanf("%d",&value);
+    for(int i=n;i>pos;i--)
+    {
+        arr[i]=arr[i-1];
+    }
+    arr[pos]=value;
+    n++;
+    for(int i=0;i<n;i++)
+    {
+        printf("%d",arr[i]);
+    }
+    
+    //delete
+    printf("enter the position to delete the element\n");
+    scanf("%d",&pos);
+    for(int i=pos;i<n-1;i++)
+    {
+        arr[i]=arr[i+1];
+    }
+    n--;
+    for(int i=0;i<n;i++)
+    {
+        printf("%d",arr[i]);
+    }
+    
+    
+}
